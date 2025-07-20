@@ -139,7 +139,8 @@ class HeadTracker:
         ret, frame = self.cap.read()
         if not ret:
             return None, None
-            
+
+        img = frame.copy()
         h, w, _ = frame.shape
         rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
         results = self.face_mesh.process(rgb)
@@ -297,11 +298,12 @@ class HeadTracker:
         # Draw the ray
         cv2.line(frame, project(avg_origin), project(ray_end), (15, 255, 0), 3)
         cv2.line(landmarks_frame, project(avg_origin), project(ray_end), (15, 255, 0), 3)
-        
+        cv2.line(img, project(avg_origin), project(ray_end), (15, 255, 0), 3)
         self.frame = frame
         self.landmarks_frame = landmarks_frame
+        self.img = img
         
-        return frame, landmarks_frame
+        return frame, landmarks_frame, img
     
     def run_loop(self):
         """Run the eye tracker in a continuous loop until 'q' is pressed"""
@@ -309,12 +311,13 @@ class HeadTracker:
         
         try:
             while self.is_running:
-                frame, landmarks_frame = self.process_frame()
+                frame, landmarks_frame, img = self.process_frame()
                 if frame is None:
                     break
                     
                 cv2.imshow("Head-Aligned Cube", frame)
                 cv2.imshow("Facial Landmarks", landmarks_frame)
+                cv2.imshow("Clean",img)
                 
                 key = cv2.waitKey(1) & 0xFF
                 if key == ord('q'):
