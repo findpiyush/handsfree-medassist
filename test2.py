@@ -2,7 +2,7 @@ from head_tracker import HeadTracker
 import cv2
 import time
 
-tracker = HeadTracker()
+tracker = HeadTracker(camera_index=1)
 tracker.start()
 
 while True:

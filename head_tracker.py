@@ -76,6 +76,7 @@ class HeadTracker:
         # Frame data
         self.frame = None
         self.landmarks_frame = None
+        self.img = None
         self.raw_yaw_deg = 180
         self.raw_pitch_deg = 180
     
