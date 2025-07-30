@@ -76,7 +76,6 @@ class HeadTracker:
         # Frame data
         self.frame = None
         self.landmarks_frame = None
-        self.img = None
         self.raw_yaw_deg = 180
         self.raw_pitch_deg = 180
     
@@ -135,11 +134,11 @@ class HeadTracker:
     def process_frame(self):
         """Process a single frame from the camera"""
         if not self.is_running or not self.cap:
-            return None, None
+            return None, None, None, False
             
         ret, frame = self.cap.read()
         if not ret:
-            return None, None
+            return None, None, None, False
 
         img = frame.copy()
         h, w, _ = frame.shape
@@ -151,7 +150,8 @@ class HeadTracker:
         if not results.multi_face_landmarks:
             self.frame = frame
             self.landmarks_frame = landmarks_frame
-            return frame, landmarks_frame
+            self.img = frame.copy()
+            return frame, landmarks_frame, frame.copy(), False
             
         face_landmarks = results.multi_face_landmarks[0].landmark
         
@@ -304,7 +304,7 @@ class HeadTracker:
         self.landmarks_frame = landmarks_frame
         self.img = img
         
-        return frame, landmarks_frame, img
+        return frame, landmarks_frame, img, ret
     
     def run_loop(self):
         """Run the eye tracker in a continuous loop until 'q' is pressed"""
