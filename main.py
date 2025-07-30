@@ -5,6 +5,7 @@ import time
 import pyautogui
 from androidADB import Dalek
 isDebug = True
+#work on: adapt the keyboard logic in mouseTrack.py here
 
 hoverTime = 3
 hoverButton = Button(None,"init")
@@ -17,7 +18,6 @@ tracker = HeadTracker(camera_index=1)
 tracker.start()
 sw, sh = pyautogui.size()
 
-#play = Button([400, 0], "play")
 buttonList = [Button([400, 0], "play"), Button([400, 550], "pause"), Button([0,200],"prev",[200,400]), Button([1050,200],"next",[200,400])]
 if not isDebug:
     cv2.namedWindow('webcam', cv2.WINDOW_NORMAL)
@@ -27,13 +27,11 @@ else:
 
 while True:
     img,landmarks_frame,main_frame,isTrue = tracker.process_frame()
-
     if main_frame is None:
         continue
     
-    view = img
+    view = landmarks_frame
     
-
     if(isDebug):
         x,y = pyautogui.position()
     else:
@@ -70,7 +68,7 @@ while True:
 
     if not isHovered:
         hoverButton = Button(None,"empty")
-
+    ###
         
     if(isDebug):
         cv2.imshow('Video' , view)
