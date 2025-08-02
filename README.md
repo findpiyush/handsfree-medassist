@@ -35,7 +35,7 @@ Sprained your wrist? Watch or listen to podcasts, audiobooks, YouTube videos, mu
    - press `q` to exit
    - press `t` to enable mouse control
 
-## Inspiration
+## Acknowledgement
 - [JEOresearch EyeTracker](https://github.com/JEOresearch/EyeTracker/tree/main/HeadTracker)
 - https://youtu.be/-lmc2-podgQ?si=pXdgAkeuZupgqfpl
 - https://youtu.be/HLkyORh7vKk?si=u7HsDNa-GU2I_jGk
