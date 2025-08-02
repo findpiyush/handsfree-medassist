@@ -107,6 +107,7 @@ class HeadTracker:
         # Start the mouse mover thread
         self.mouse_thread = threading.Thread(target=self.mouse_mover, daemon=True)
         self.mouse_thread.start()
+        return self.cap
 
     
     def stop(self):

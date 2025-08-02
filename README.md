@@ -41,4 +41,5 @@ Sprained your wrist? Watch or listen to podcasts, audiobooks, YouTube videos, mu
 - https://youtu.be/HLkyORh7vKk?si=u7HsDNa-GU2I_jGk
 - https://youtu.be/jzXZVFqEE2I?si=nq32AOekhFcMgUpU
 - https://youtu.be/nrMYlBQnO7w?si=V30hcsw4_-M0E5N7
+- https://gist.github.com/Pulimet/5013acf2cd5b28e55036c82c91bd56d8
 

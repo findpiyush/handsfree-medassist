@@ -1,8 +1,12 @@
 import cv2
 class Button():
-    def __init__(self,pos,text,size=[500,200]):
+    def __init__(self,pos,text,size=[500,200],command = "empty"):
         self.pos = pos
         self.text = text
+        if command=='empty':
+            self.command = text
+        else:
+            self.command = command
         self.size = size
         self.textOrigin_x = 20 #125
         self.textOrigin_y = 100
