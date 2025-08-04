@@ -5,7 +5,8 @@ import time
 import pyautogui
 from androidADB import Dalek
 import numpy as np
-#work on: adapt the keyboard logic in mouseTrack.py here
+import keyMap
+#finished: adapt the keyboard logic in mouseTrack.py here
 
 #parameters
 hoverTime = 3
@@ -17,7 +18,7 @@ hoverButton = Button(None,"init")
 isHovered = False
 phone = Dalek()
 tracker = HeadTracker(camera_index=1)
-capture = tracker.start()
+tracker.start()
 screen_width, screen_height = pyautogui.size()
 if not isDebug:
     cv2.namedWindow('Video', cv2.WINDOW_NORMAL)
@@ -33,14 +34,21 @@ y_offset = (screen_height - cam_height) // 2
 
 
 #button
-buttonList = [Button([400, 0], "play"), Button([400, 550], "pause"), Button([0,200],"prev",[200,400]), Button([1050,200],"next",[200,400])]
+#buttonList = [Button([400, 0], "play"), Button([400, 550], "pause"), Button([0,200],"prev",[200,400]), Button([1050,200],"next",[200,400])]
+screens= keyMap.create_screens()
+
+callScreen = screens["call"]
+homeScreen = screens["home"]
+mediaScreen = screens["mediaPlayer"]
+
+buttonList = homeScreen
 
 
 
 while True:
     img,landmarks_frame,main_frame,isTrue = tracker.process_frame()
     if (main_frame is None) or not isTrue:
-        continue
+        print("Make sure face is visible")
     
     view = landmarks_frame
     Lcd = np.zeros((screen_height, screen_width,3), dtype=np.uint8)
@@ -80,8 +88,18 @@ while True:
             #press button
             if(elapsedTime>hoverTime):
                 try:
+                    if button.text == "home":
+                        buttonList = homeScreen
+                    elif button.text == "Spotify" or button.text == "Youtube" or button.text == "Audible":
+                        buttonList = mediaScreen
+                    elif button.text== "CALL":
+                        buttonList = callScreen
                     #send adb command
-                    getattr(phone, button.command)()
+                    if button.param is not None:
+                        getattr(phone, button.command)(button.param)
+                    else:
+                        getattr(phone, button.command)()
+                    #eval(f"phone.{button.command}")
                 except Exception as e:
                     print(f"{e}")
                 #debug

@@ -7,6 +7,13 @@ apps = {
     "youtube": "com.google.android.youtube"
 }
 
+contacts = {
+    "call1": 123465,
+    "call2": 123456789,
+    "call3": 123456789,
+    "call4": 123456789
+}
+
 
 class Dalek:
     def __init__(self):
@@ -42,19 +49,20 @@ class Dalek:
     yet to test
     
     """
-    def home(self):
+    def homeButton(self):
         os.system("adb shell input keyevent 3")
-    def back(self):
+    def backButton(self):
         os.system("adb shell input keyevent 4")
-    def bright(self):
-        os.system("adb shell input keyevent 220")
-        os.system("adb shell input keyevent 220")
-        os.system("adb shell input keyevent 220")
     def dim(self):
+        os.system("adb shell input keyevent 220")
+        os.system("adb shell input keyevent 220")
+        os.system("adb shell input keyevent 220")
+    def bright(self):
         os.system("adb shell input keyevent 221")
         os.system("adb shell input keyevent 221")
         os.system("adb shell input keyevent 221")
-    def call(self,number):
+    def call(self,contact):
+        number = contacts.get(contact)
         os.system(f'adb shell am start -a android.intent.action.CALL -d tel:{number}')
     def volumeup(self):
         os.system("adb shell input keyevent 24")
@@ -65,13 +73,15 @@ class Dalek:
     def open_app(self, app_name):
         app = apps.get(app_name)
         os.system(f"adb shell monkey -p {app} -c android.intent.category.LAUNCHER 1")
+    def home(self):
+        print("pass")
 
 
 
 if __name__ == "__main__":
     phone = Dalek()
-    phone.pause()
-    phone.play()
+    #phone.pause()
+    #phone.play()
     phone.toggleAudio()
     phone.skip()
     phone.prev()

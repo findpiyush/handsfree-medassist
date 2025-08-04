@@ -2,24 +2,30 @@ import pyautogui
 from keyboard import Button
 import cv2
 import numpy as np
+import keyMap
+
 screen_width, screen_height = pyautogui.size()
 print(screen_width,screen_height,screen_width//2,screen_height//2)
 
-thick = 200
-buttonsHor = [Button([0, 0], "play", [screen_width//2,thick]), Button([screen_width//2, 0], "pause", [screen_width,thick])]
-buttonsVer =[Button([0,thick+100],"prev",[thick,screen_height-thick-150]), Button([screen_width-thick,thick+100],"next",[thick,screen_height-thick-150],"skip")]
-buttonList = buttonsHor+buttonsVer
+screens= keyMap.create_screens()
+
+callScreen = screens["call"]
+homeScreen = screens["home"]
+mediaScreen = screens["mediaPlayer"]
+
+buttonList = homeScreen
 
 capture = cv2.VideoCapture(1)
 cam_width = 640
 cam_height = 360
-background = np.zeros((screen_height, screen_width,3), dtype=np.uint8)
+
 x_offset = (screen_width - cam_width) // 2
 y_offset = (screen_height - cam_height) // 2
 
 
 while True:
     isTrue,img = capture.read()
+    background = np.zeros((screen_height, screen_width,3), dtype=np.uint8)
     if not isTrue:
         continue
     img = cv2.resize(img,[cam_width,cam_height])
@@ -34,8 +40,16 @@ while True:
         bw,bh = button.size
         bx,by = button.pos
 
-        if(bx< x < bx+bw):
+        if(bx< x < bx+bw and by<y<by+bh):
             button.draw(background, (255,0,0))
+            if button.text == "home":
+                buttonList = homeScreen
+            elif button.text == "Spotify" or button.text == "Youtube" or button.text == "Audible":
+                buttonList = mediaScreen
+            elif button.text== "CALL":
+                buttonList = callScreen
+            
+
     
     
     cv2.imshow('background',background)
