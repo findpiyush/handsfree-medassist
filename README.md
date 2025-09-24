@@ -1,8 +1,6 @@
-Control your phone's media player using head movements.
-
 ## What?
 
-Allows you to control your phone's media player using your head movements. Sprained your wrist? Call a loved one, watch or listen to podcasts, audiobooks, YouTube videos, music or meditate peacefully while you are going through physio
+Allows you to control your phone's media player and make calls using your head movements. Sprained your wrist? Call a loved one, watch or listen to podcasts, audiobooks, YouTube videos, music or meditate peacefully while you are going through physio
 
 #### Description
 
