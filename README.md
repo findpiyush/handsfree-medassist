@@ -1,3 +1,4 @@
+
 ## What?
 
 Allows you to control your phone's media player and make calls using your head movements. Sprained your wrist? Call a loved one, watch or listen to podcasts, audiobooks, YouTube videos, music or meditate peacefully while you are going through physio
@@ -14,11 +15,11 @@ Losing the ability to do basic tasks even for a short time can make people feel 
 
 #### Control Media being played on the device
 
-https://github.com/findpiyush/handsfree-medassist/tree/main/readme/headtrack_mediacontrol.mp4
+https://github.com/user-attachments/assets/b6b77d15-54b1-4535-a3bc-193a6a752472
 
 #### Calling predefined person (caretaker/loved one)
 
-https://github.com/findpiyush/handsfree-medassist/tree/main/readme/headtrack_call1.mp4
+https://github.com/user-attachments/assets/3e358487-eb46-46f7-9957-23e41fa3eb3e
 
 ### Home Screen
 
