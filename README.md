@@ -12,6 +12,14 @@ Losing the ability to do basic tasks even for a short time can make people feel 
 
 ## Implementation
 
+#### Control Media being played on the device
+
+https://github.com/findpiyush/handsfree-medassist/tree/main/readme/headtrack_mediacontrol.mp4
+
+#### Calling predefined person (caretaker/loved one)
+
+https://github.com/findpiyush/handsfree-medassist/tree/main/readme/headtrack_call1.mp4
+
 ### Home Screen
 
 ![homeScreen](readme/homescreen.png)
